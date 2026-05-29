@@ -48,11 +48,20 @@ export async function POST(
   };
 
   if (!body.modelConfig?.text) {
-    return NextResponse.json({ error: "No text model" }, { status: 400 });
+    return NextResponse.json({ error: "No text model configured" }, { status: 400 });
+  }
+
+  const textConfig = body.modelConfig.text;
+  if (!textConfig.protocol || !textConfig.apiKey || !textConfig.modelId) {
+    const missing = [];
+    if (!textConfig.protocol) missing.push("protocol");
+    if (!textConfig.apiKey) missing.push("apiKey");
+    if (!textConfig.modelId) missing.push("modelId");
+    return NextResponse.json({ error: `Text model config is missing fields: ${missing.join(", ")}. Please configure a text model in Settings.` }, { status: 400 });
   }
 
   const chunks = chunkText(body.text);
-  const model = createLanguageModel(body.modelConfig.text);
+  const model = createLanguageModel(textConfig);
   const importCharSystem = await resolvePrompt("import_character_extract", { userId, projectId });
 
   await addImportLog(

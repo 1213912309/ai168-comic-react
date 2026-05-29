@@ -11,6 +11,11 @@ export interface ProviderConfig {
 }
 
 export function createLanguageModel(config: ProviderConfig): LanguageModel {
+  // Auto-correct: if protocol is "openai" but baseUrl points to Ollama, use ollama handler
+  if (config.protocol === "openai" && config.baseUrl?.includes("localhost:11434")) {
+    config = { ...config, protocol: "ollama" };
+  }
+
   switch (config.protocol) {
     case "openai": {
       const provider = createOpenAI({

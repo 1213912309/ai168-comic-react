@@ -126,10 +126,10 @@ export default function ImportPage({
   }, [logs]);
 
   const addLog = useCallback((step: Step, status: LogEntry["status"], message: string) => {
-    setLogs((prev) => [
-      ...prev,
-      { id: Date.now().toString(), step, status, message, createdAt: Date.now() },
-    ]);
+    setLogs((prev) => {
+      const id = `${Date.now()}-${prev.length}-${Math.random().toString(36).slice(2, 8)}`;
+      return [...prev, { id, step, status, message, createdAt: Date.now() }];
+    });
   }, []);
 
   const handleFile = useCallback((f: File) => {
