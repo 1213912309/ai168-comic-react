@@ -130,5 +130,12 @@ src/
 
 [Apache License 2.0](./LICENSE)
 
+## QQ交流群
+- QQ交流1群：83711992
+## 钉钉交流群
+<img src="images/qrcode.png" width="200" alt="微信" />
 
 
+## 感谢所有赞助者的慷慨相助，感谢每一位关注项目的朋友，我会继续加油💪
+<img src="images/20260529145554_87_2.jpg" width="200" alt="微信" />
+<img src="images/20260529150343_89_2.jpg" width="200" alt="支付宝" />
